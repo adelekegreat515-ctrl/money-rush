@@ -1,203 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Money Rush 2 - Lagos Hustle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin Game</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{background:#0f0f0f;font-family:Arial,sans-serif;overflow:hidden;color:#fff;user-select:none}
-  #wrap{max-width:420px;height:100dvh;margin:0 auto;position:relative;background:#222;overflow:hidden}
-  #topBar{display:flex;justify-content:space-between;padding:10px 12px;background:#111;font-weight:bold;font-size:14px;position:relative;z-index:10}
-  #money{color:#00ff88} #level{color:#ffcc00}
-  #progress{height:6px;background:#333} #bar{height:100%;background:#00ff88;width:0%;transition:width .3s}
-  #road{position:absolute;left:0;right:0;top:54px;bottom:0;background:#2b2b2b;overflow:hidden}
-  .laneLine{position:absolute;width:6px;height:80px;background:#fff;opacity:.25}
-  #player{position:absolute;width:54px;height:86px;bottom:110px;left:42%;font-size:52px;text-align:center;transition:left .12s,bottom .2s;z-index:5}
-  .car{position:absolute;width:54px;height:86px;font-size:48px;text-align:center;z-index:4}
-  .coin{position:absolute;width:38px;height:38px;font-size:32px;text-align:center;z-index:3}
-  #controls{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:20}
-  button{border:0;padding:12px 16px;border-radius:999px;font-weight:900;cursor:pointer}
-  #leftBtn,#rightBtn{background:#fff;color:#000;width:64px;height:64px;border-radius:50%;font-size:26px}
-  #jumpBtn{background:#00ff88;color:#000;font-size:16px}
-  #soundBtn{background:#333;color:#fff;position:absolute;top:60px;right:10px;z-index:25;font-size:16px;padding:8px 10px}
-  #overlay{position:absolute;inset:0;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;z-index:30;overflow-y:auto}
-  #overlay h1{font-size:32px;line-height:1.1} #overlay h1 span{color:#00ff88}
-  #overlay p{opacity:.85;margin:10px 0;line-height:1.5;font-size:14px}
-  .bigBtn{background:#00ff88;color:#000;padding:15px 22px;font-size:18px;width:100%;max-width:320px}
-  .secBtn{background:#222;color:#fff;border:1px solid #444;margin-top:8px;width:100%;max-width:320px}
-  #leader{width:100%;max-width:320px;background:#151515;border-radius:12px;padding:10px;margin-top:10px;text-align:left}
-  #leader b{color:#ffcc00} #leader div{padding:5px 0;border-bottom:1px solid #222;font-size:14px}
-  #toast{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#00ff88;color:#000;padding:8px 14px;border-radius:999px;font-weight:bold;display:none;z-index:40}
+body { background:#000; color:white; font-family:Arial; text-align:center; margin:0; padding:15px; }
+button { background:#ffcc00; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; margin:5px; }
+.card { background:#222; padding:15px; margin:10px; border-radius:12px; }
+.shop { background:#111; padding:15px; margin-top:20px; border-radius:12px; }
 </style>
 </head>
 <body>
-<div id="wrap">
-  <div id="topBar"><span>💰 <b id="money">0</b></span><span>⭐ <b id="level">LVL 1 LAGOS</b></span><span>❤️ <b id="lives">3</b></span></div>
-  <div id="progress"><div id="bar"></div></div>
-  <div id="road"><div id="player">🏍️</div></div>
-  <button id="soundBtn">🔊</button>
-  <div id="controls"><button id="leftBtn">◀</button><button id="jumpBtn">JUMP</button><button id="rightBtn">▶</button></div>
-  <div id="toast"></div>
-  <div id="overlay">
-    <div style="font-size:48px">🏍️💨💰</div>
-    <h1>MONEY RUSH 2<br><span>Lagos Hustle</span></h1>
-    <p>Dodge traffic, collect cash, level up.<br>Level 3 = NEW YORK = Big Money!</p>
-    <button class="bigBtn" id="startBtn">▶ PLAY NOW</button>
-    <div id="leader"><b>🏆 TOP HUSTLERS</b><div id="leaderList">No scores yet. Be the first!</div></div>
-    <button class="secBtn" id="shareBtn">📤 Share & Challenge Friend</button>
-    <p style="font-size:11px;opacity:.5">v2.0 • Sound • Levels • Leaderboard</p>
-  </div>
+
+<h1>🪙 Coin Game</h1>
+<p>Coins: <b id="coins">0</b></p>
+
+<div class="card">
+<h2>Level 1</h2>
+<p>Tap to earn coins</p>
+<button onclick="earn(100)">Play Level 1 +100</button>
 </div>
+
+<div class="card">
+<h2>Level 2</h2>
+<button onclick="earn(200)">Play Level 2 +200</button>
+</div>
+
+<div class="card">
+<h2>Level 3</h2>
+<button onclick="earn(300)">Play Level 3 +300</button>
+</div>
+
+<div class="shop">
+<h2>Buy Coins</h2>
+<p>Pay with OPay, send screenshot on WhatsApp to confirm</p>
+
+<div class="card">
+<b>5,000 Coins - ₦500</b><br><br>
+<button onclick="buyPack('500 Pack - 5000 Coins')">Buy 5,000 Coins</button>
+</div>
+
+<div class="card">
+<b>15,000 Coins - ₦1,000</b><br><br>
+<button onclick="buyPack('1000 Pack - 15000 Coins')">Buy 15,000 Coins</button>
+</div>
+
+<div class="card">
+<b>40,000 Coins - ₦2,000</b><br><br>
+<button onclick="buyPack('2000 Pack - 40000 Coins')">Buy 40,000 Coins</button>
+</div>
+</div>
+
 <script>
-let soundOn=true, audioCtx=null;
-function beep(freq,dur,type='square',vol=0.15){
-  if(!soundOn) return;
-  try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    let o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.type=type; o.frequency.value=freq; g.gain.value=vol;
-    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur);
-  }catch(e){}
+let coins = 0;
+function earn(n){
+coins = coins + n;
+document.getElementById('coins').innerText = coins;
 }
-function coinSound(){ beep(900,0.08,'sine',0.2); setTimeout(()=>beep(1300,0.12,'sine',0.2),70); }
-function crashSound(){ beep(150,0.3,'sawtooth',0.25); }
-function levelSound(){ beep(500,0.1); setTimeout(()=>beep(700,0.1),100); setTimeout(()=>beep(900,0.2),200); }
-document.getElementById('soundBtn').onclick=()=>{ soundOn=!soundOn; document.getElementById('soundBtn').innerText=soundOn?'🔊':'🔇'; };
-let money=0, lives=3, playing=false, speed=5, lane=1;
-let lanes=[18,42,66];
-let levels=[{name:'LVL 1 LAGOS',need:0,bg:'#2b2b2b',emoji:'🏍️'},{name:'LVL 2 ABUJA',need:5000,bg:'#1a2a1a',emoji:'🚗'},{name:'LVL 3 NEW YORK',need:15000,bg:'#1a1a2e',emoji:'🏎️'}];
-let curLevel=0;
-let playerEl=document.getElementById('player'), road=document.getElementById('road');
-let moneyEl=document.getElementById('money'), livesEl=document.getElementById('lives'), levelEl=document.getElementById('level');
-function getLeader(){ return JSON.parse(localStorage.getItem('mr2_leader')||'[]'); }
-function saveLeader(score){
-  let list=getLeader(); let name=prompt('New High Score! Enter your name:')||'Player';
-  list.push({name:name.slice(0,12), score}); list.sort((a,b)=>b.score-a.score); list=list.slice(0,5);
-  localStorage.setItem('mr2_leader',JSON.stringify(list)); renderLeader();
+
+function buyPack(packName){
+let opayNumber = "8065863879";
+let opayName = "Adeleke Daniel";
+let whatsappNumber = "2347068666720";
+navigator.clipboard.writeText(opayNumber);
+alert("Opay Number: " + opayNumber + " (Copied) \nOpay Name: " + opayName + " \nPay for " + packName);
+let msg = "Hi, I want to buy " + packName;
+window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg));
 }
-function renderLeader(){
-  let list=getLeader(); let el=document.getElementById('leaderList');
-  if(!list.length) el.innerHTML='No scores yet. Be the first!';
-  else el.innerHTML=list.map((x,i)=>`${i+1}. ${x.name} - ₦${x.score}`).join('<br>');
-}
-renderLeader();
-function setLane(){ playerEl.style.left=lanes[lane]+'%'; }
-function toast(t){ let e=document.getElementById('toast'); e.innerText=t; e.style.display='block'; setTimeout(()=>e.style.display='none',900); }
-function updateLevel(){
-  let newLvl=0; levels.forEach((l,i)=>{ if(money>=l.need) newLvl=i; });
-  if(newLvl!==curLevel){ curLevel=newLvl; levelEl.innerText=levels[curLevel].name; road.style.background=levels[curLevel].bg; playerEl.innerText=levels[curLevel].emoji; levelSound(); toast('LEVEL UP! '+levels[curLevel].name); }
-  let next = levels[curLevel+1] ? levels[curLevel+1].need : 30000;
-  let prev = levels[curLevel].need;
-  let pct=Math.min(100, ((money-prev)/(next-prev))*100);
-  document.getElementById('bar').style.width=pct+'%';
-}
-document.getElementById('leftBtn').onclick=()=>{ if(lane>0)lane--; setLane(); beep(300,0.05); };
-document.getElementById('rightBtn').onclick=()=>{ if(lane<2)lane++; setLane(); beep(300,0.05); };
-document.getElementById('jumpBtn').onclick=()=>{ playerEl.style.bottom='210px'; setTimeout(()=>playerEl.style.bottom='110px',320); };
-document.getElementById('shareBtn').onclick=()=>{
-  let text=`I made ₦${money||5000} on Money Rush 2! Can you beat me? Play here: https://adelekegreat515-ctrl.github.io/money-rush`;
-  if(navigator.share) navigator.share({text}); else { navigator.clipboard.writeText(text); alert('Link copied! Share on WhatsApp/TikTok'); }
-};
-for(let i=0;i<6;i++){ let d=document.createElement('div'); d.className='laneLine'; d.style.left=(i%2?'38%':'62%'); d.style.top=(i*140-100)+'px'; road.appendChild(d); }
-function spawn(){
-  if(!playing) return;
-  let isCoin=Math.random()<0.5;
-  let el=document.createElement('div'); let l=Math.floor(Math.random()*3);
-  el.style.left=lanes[l]+'%'; el.style.top='-90px';
-  if(isCoin){ el.className='coin'; el.innerText=['💵','🪙','💶','💷'][Math.floor(Math.random()*4)]; }
-  else{ el.className='car'; el.innerText=curLevel===2?['🚕','🚓','🚌','🚙'][Math.floor(Math.random()*4)]:['🚌','🚗','🚕','🚙','🛺'][Math.floor(Math.random()*5)]; }
-  road.appendChild(el); let y=-90;
-  let fall=setInterval(()=>{
-    if(!playing){ clearInterval(fall); return; }
-    y+=speed; el.style.top=y+'px';
-    let pr=playerEl.getBoundingClientRect(), er=el.getBoundingClientRect();
-    if(Math.abs(pr.left-er.left)<38 && y>window.innerHeight-300 && y<window.innerHeight-150){
-      if(isCoin){ money+=500; moneyEl.innerText=money; coinSound(); toast('+ ₦500!'); updateLevel(); el.remove(); clearInterval(fall); }
-      else{ el.remove(); clearInterval(fall); lives--; livesEl.innerText=lives; crashSound(); if(lives<=0) gameOver(); else toast('CRASH! -1 Life'); }
-    }
-    if(y>window.innerHeight){ el.remove(); clearInterval(fall); }
-  },16);
-}
-function gameOver(){
-  playing=false;
-  let best=localStorage.getItem('mr2_best')||0;
-  if(money>best){ localStorage.setItem('mr2_best',money); saveLeader(money); }
-  document.getElementById('overlay').style.display='flex';
-  document.getElementById('overlay').querySelector('h1').innerHTML=`GAME OVER<br><span>₦${money}</span>`;
-  document.getElementById('overlay').querySelector('p').innerHTML=`Level: ${levels[curLevel].name}<br>Play again!`;
-  document.getElementById('startBtn').innerText='🔁 PLAY AGAIN';
-}
-document.getElementById('startBtn').onclick=()=>{
-  money=0; lives=3; lane=1; speed=5; curLevel=0; playing=true;
-  moneyEl.innerText=0; livesEl.innerText=3; levelEl.innerText=levels[0].name; road.style.background=levels[0].bg; playerEl.innerText='🏍️';
-  setLane(); document.getElementById('overlay').style.display='none';
-  document.querySelectorAll('.car,.coin').forEach(e=>e.remove());
-  let su=setInterval(()=>{ if(!playing){clearInterval(su);return;} speed+=0.12; },2000);
-};
-setInterval(()=>{ if(playing && Math.random()<0.65) spawn(); },680);
-setInterval(()=>{ document.querySelectorAll('.laneLine').forEach(l=>{ let t=parseInt(l.style.top); t+=speed+2; if(t>window.innerHeight) t=-100; l.style.top=t+'px'; }); },16);
-setLane(); updateLevel();
 </script>
-<div style="background:#111; padding:15px; border-radius:15px; color:white; text-align:center;">
-  <h2>💰 Buy Coins</h2>
-  <p>Pay with OPay, send screenshot on WhatsApp</p>
-
-  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
-    <b>5,000 Coins - ₦500</b><br><br>
-    <button onclick="buyPack('500 Pack - 5000 Coins','500')" style="background:#1dc47a; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦500</button>
-  </div>
-
-  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
-    <b>12,000 Coins - ₦1,000 🔥</b><br><br>
-    <button onclick="buyPack('1000 Pack - 12000 Coins','1000')" style="background:#ffcc00; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦1,000</button>
-  </div>
-
-  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
-    <b>30,000 Coins - ₦2,000 👑</b><br><br>
-    <button onclick="buyPack('2000 Pack - 30000 Coins','2000')" style="background:#a100ff; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦2,000</button>
-  </div>
-</div>
-
-<script>
-function buyPack(packName, amount){
-  let opayNumber = "YOUR-OPAY-NUMBER";
-  let opayName = "YOUR-OPAY-NAME";
-  let whatsappNumber = "234XXXXXXXXXX";
-  navigator.clipboard.writeText(opayNumber);
-  alert("Opay Number: " + opayNumber + "\nName: " + opayName + "\nAmount: N" + amount + "\nPack: " + packName);
-  let msg = "Hi, I want to buy " + packName + " for N" + amount;
-  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank");
-}
 </body>
-<div style="background:#111; padding:15px; border-radius:15px; color:white; text-align:center;">
-  <h2>💰 Buy Coins</h2>
-  <p>Pay with OPay, send screenshot on WhatsApp</p>
-
-  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
-    <b>5,000 Coins - ₦500</b><br><br>
-    <button onclick="buyPack('500 Pack - 5000 Coins','500')" style="background:#1dc47a; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦500</button>
-  </div>
-
-  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
-    <b>12,000 Coins - ₦1,000 🔥</b><br><br>
-    <button onclick="buyPack('1000 Pack - 12000 Coins','1000')" style="background:#ffcc00; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦1,000</button>
-  </div>
-
-  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
-    <b>30,000 Coins - ₦2,000 👑</b><br><br>
-    <button onclick="buyPack('2000 Pack - 30000 Coins','2000')" style="background:#a100ff; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦2,000</button>
-  </div>
-</div>
-
-<script>
-function buyPack(packName, amount){
-  let opayNumber = "8065863879";
-  let opayName = "Adeleke Daniel ";
-  let whatsappNumber = "2347068666720";
-  navigator.clipboard.writeText(opayNumber);
-  alert("Opay Number: " + opayNumber + "\nName: " + opayName + "\nAmount: N" + amount + "\nPack: " + packName);
-  let msg = "Hi, I want to buy " + packName + " for N" + amount;
-  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank");
-}
-</script>  </html>
+</html>                                                            
