@@ -68,5 +68,28 @@ let msg = "Hi, I want to buy " + packName;
 window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg));
 }
 </script>
+  <div style="text-align:center; margin:20px; padding:15px; background:#1a1a1a; border-radius:12px;">
+  <h3 style="color:gold;">🎁 Redeem Code</h3>
+  <p style="color:white; font-size:14px;">Enter code from WhatsApp after payment</p>
+  <input id="redeemInput" placeholder="Enter code e.g COIN5000" style="padding:10px; width:80%; border-radius:8px; border:none; text-align:center;">
+  <br><br>
+  <button onclick="redeemCode()" style="padding:10px 20px; background:gold; border:none; border-radius:8px; font-weight:bold;">Redeem</button>
+  <p id="redeemMsg" style="color:white;"></p>
+</div>
+<script>
+function redeemCode(){
+  var code = document.getElementById('redeemInput').value.trim().toUpperCase();
+  var codes = {"COIN5000":5000, "COIN15000":15000, "COIN40000":40000};
+  if(codes[code]){
+    coins = coins + codes[code];
+    document.getElementById('coins').innerText = coins;
+    document.getElementById('redeemMsg').innerText = "✅ Success! " + codes[code] + " coins added!";
+    document.getElementById('redeemMsg').style.color = "#00ff88";
+  } else {
+    document.getElementById('redeemMsg').innerText = "❌ Wrong code. Check WhatsApp message.";
+    document.getElementById('redeemMsg').style.color = "red";
+  }
+}
+</script>
 </body>
 </html>                                                            
