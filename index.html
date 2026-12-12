@@ -139,5 +139,65 @@ setInterval(()=>{ if(playing && Math.random()<0.65) spawn(); },680);
 setInterval(()=>{ document.querySelectorAll('.laneLine').forEach(l=>{ let t=parseInt(l.style.top); t+=speed+2; if(t>window.innerHeight) t=-100; l.style.top=t+'px'; }); },16);
 setLane(); updateLevel();
 </script>
+<div style="background:#111; padding:15px; border-radius:15px; color:white; text-align:center;">
+  <h2>💰 Buy Coins</h2>
+  <p>Pay with OPay, send screenshot on WhatsApp</p>
+
+  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
+    <b>5,000 Coins - ₦500</b><br><br>
+    <button onclick="buyPack('500 Pack - 5000 Coins','500')" style="background:#1dc47a; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦500</button>
+  </div>
+
+  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
+    <b>12,000 Coins - ₦1,000 🔥</b><br><br>
+    <button onclick="buyPack('1000 Pack - 12000 Coins','1000')" style="background:#ffcc00; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦1,000</button>
+  </div>
+
+  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
+    <b>30,000 Coins - ₦2,000 👑</b><br><br>
+    <button onclick="buyPack('2000 Pack - 30000 Coins','2000')" style="background:#a100ff; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦2,000</button>
+  </div>
+</div>
+
+<script>
+function buyPack(packName, amount){
+  let opayNumber = "YOUR-OPAY-NUMBER";
+  let opayName = "YOUR-OPAY-NAME";
+  let whatsappNumber = "234XXXXXXXXXX";
+  navigator.clipboard.writeText(opayNumber);
+  alert("Opay Number: " + opayNumber + "\nName: " + opayName + "\nAmount: N" + amount + "\nPack: " + packName);
+  let msg = "Hi, I want to buy " + packName + " for N" + amount;
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank");
+}
 </body>
-  </html>
+<div style="background:#111; padding:15px; border-radius:15px; color:white; text-align:center;">
+  <h2>💰 Buy Coins</h2>
+  <p>Pay with OPay, send screenshot on WhatsApp</p>
+
+  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
+    <b>5,000 Coins - ₦500</b><br><br>
+    <button onclick="buyPack('500 Pack - 5000 Coins','500')" style="background:#1dc47a; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦500</button>
+  </div>
+
+  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
+    <b>12,000 Coins - ₦1,000 🔥</b><br><br>
+    <button onclick="buyPack('1000 Pack - 12000 Coins','1000')" style="background:#ffcc00; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦1,000</button>
+  </div>
+
+  <div style="background:#222; padding:12px; border-radius:12px; margin:10px 0;">
+    <b>30,000 Coins - ₦2,000 👑</b><br><br>
+    <button onclick="buyPack('2000 Pack - 30000 Coins','2000')" style="background:#a100ff; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold; width:100%;">Buy ₦2,000</button>
+  </div>
+</div>
+
+<script>
+function buyPack(packName, amount){
+  let opayNumber = "8065863879";
+  let opayName = "Adeleke Daniel ";
+  let whatsappNumber = "2347068666720";
+  navigator.clipboard.writeText(opayNumber);
+  alert("Opay Number: " + opayNumber + "\nName: " + opayName + "\nAmount: N" + amount + "\nPack: " + packName);
+  let msg = "Hi, I want to buy " + packName + " for N" + amount;
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank");
+}
+</script>  </html>
